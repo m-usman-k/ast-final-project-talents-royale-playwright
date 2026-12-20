@@ -1,0 +1,20 @@
+[
+  {
+    "id": "TC-04a",
+    "scenario": "unknown username",
+    "username": "tr_qa_missing_user_2026",
+    "useEnvUsername": false,
+    "password": "NotARealPass99",
+    "expectedAlert": "Invalid username/email or password.",
+    "expectedFormError": "Please enter a correct username and password."
+  },
+  {
+    "id": "TC-04b",
+    "scenario": "wrong password for the test account",
+    "username": "",
+    "useEnvUsername": true,
+    "password": "DefinitelyWrongPass99",
+    "expectedAlert": "Invalid username/email or password.",
+    "expectedFormError": "Please enter a correct username and password."
+  }
+]

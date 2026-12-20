@@ -1,0 +1,33 @@
+{
+  "name": "talents-royale-playwright-final",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Comprehensive Playwright automated testing framework for talentsroyale.com (AST Final Lab Project).",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:api": "playwright test --grep @api",
+    "test:visual": "playwright test --project=chromium --grep @visual",
+    "test:responsive": "playwright test --grep @responsive",
+    "test:ai": "playwright test --grep @ai",
+    "test:update-snapshots": "playwright test --project=chromium --grep @visual --update-snapshots",
+    "codegen": "playwright codegen https://talentsroyale.com",
+    "mcp": "playwright mcp",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "software-testing",
+    "talents-royale",
+    "pom",
+    "mcp",
+    "ci-cd"
+  ],
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

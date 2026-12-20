@@ -1,0 +1,42 @@
+[
+  {
+    "id": "SV-01",
+    "scenario": "all required fields are empty",
+    "username": "",
+    "email": "",
+    "password": "",
+    "confirmPassword": "",
+    "agreeToTerms": false,
+    "invalidFields": [
+      "id_username",
+      "id_email",
+      "id_password1",
+      "id_password2",
+      "id_agree_to_terms"
+    ]
+  },
+  {
+    "id": "SV-02",
+    "scenario": "email address has no at sign",
+    "username": "qa_invalid_email_2026",
+    "email": "not-an-email",
+    "password": "TestPass123!",
+    "confirmPassword": "TestPass123!",
+    "agreeToTerms": true,
+    "invalidFields": [
+      "id_email"
+    ]
+  },
+  {
+    "id": "SV-03",
+    "scenario": "participation agreement is not accepted",
+    "username": "qa_no_terms_2026",
+    "email": "qa_no_terms_2026@example.com",
+    "password": "TestPass123!",
+    "confirmPassword": "TestPass123!",
+    "agreeToTerms": false,
+    "invalidFields": [
+      "id_agree_to_terms"
+    ]
+  }
+]

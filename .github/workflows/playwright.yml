@@ -1,0 +1,49 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  test:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      - name: Run Playwright public & mocked test suite
+        if: ${{ secrets.TR_USERNAME == '' }}
+        run: npx playwright test --grep-invert @auth
+
+      - name: Run full Playwright suite (including @auth)
+        if: ${{ secrets.TR_USERNAME != '' }}
+        env:
+          TR_USERNAME: ${{ secrets.TR_USERNAME }}
+          TR_PASSWORD: ${{ secrets.TR_PASSWORD }}
+        run: npm test
+
+      - name: Upload Playwright HTML report and artifacts
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-and-results
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 30
