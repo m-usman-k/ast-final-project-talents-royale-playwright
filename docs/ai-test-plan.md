@@ -1,4 +1,4 @@
-# AI Planner Agent Test Plan — Talents Royale
+# AI Planner Agent Test Plan: Talents Royale
 
 **Generated via:** Playwright Test Planner Agent (`.github/agents/playwright-test-planner.agent.md`)  
 **Seed File:** `tests/seed.spec.js`  
