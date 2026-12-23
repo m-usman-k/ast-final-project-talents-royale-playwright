@@ -2,6 +2,12 @@ const { test, expect } = require('../fixtures/appFixtures');
 const { LoginPage } = require('../pages/LoginPage');
 
 test.describe('Finale Royale Leaderboard & Guest Guard @regression @ui', () => {
+  /**
+   * TC-02: Navigates from Home to /finale-royale/, waits for the live countdown timer to finish loading,
+   * verifies Total Members matches the leaderboard row count and guest vote buttons/counts, checks
+   * horizontal overflow and attaches a screenshot, confirms clicking 'Login to Vote' redirects guests
+   * to /login/, and tests Back/Reload/Forward browser history on Chromium.
+   */
   test('TC-02 navigate to Finale Royale, verify leaderboard and guest vote guard @regression @ui', async ({
     page,
     homePage,

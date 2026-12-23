@@ -2,6 +2,11 @@ const { test, expect } = require('../fixtures/appFixtures');
 const viewports = require('../test-data/responsive-viewports.json');
 
 test.describe('Responsive Design Verification @responsive @ddt @ui', () => {
+  /**
+   * TC-09 (DDT): Iterates over test-data/responsive-viewports.json (Desktop 1366x768, Tablet 768x1024,
+   * Mobile 390x844), resizes the viewport with setViewportSize(), verifies both Home and Finale Royale
+   * render with zero horizontal overflow, and attaches Tablet/Mobile screenshots on Chromium.
+   */
   for (const vp of viewports) {
     test(`TC-09 ${vp.id} ${vp.label} (${vp.width}x${vp.height}) renders home and finale without horizontal overflow`, async ({
       page,

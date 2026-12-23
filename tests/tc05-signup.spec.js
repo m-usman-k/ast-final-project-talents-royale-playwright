@@ -3,6 +3,12 @@ const { FIELD_IDS } = require('../pages/SignupPage');
 const signupValidationData = require('../test-data/signup-validation.json');
 
 test.describe('Signup Client-Side Validation & POST Interception @validation @negative @ddt', () => {
+  /**
+   * TC-05: Intercepts and aborts any POST /signup/ request so no real accounts are ever created,
+   * then loops through test-data/signup-validation.json (SV-01 to SV-03) inside test.step() blocks
+   * to verify native HTML5 validity.valid and validationMessage block invalid submissions in the
+   * browser with 0 POST requests sent.
+   */
   test('TC-05 invalid signup data is blocked in the browser without a POST @validation @negative @ddt', async ({
     page,
     signupPage

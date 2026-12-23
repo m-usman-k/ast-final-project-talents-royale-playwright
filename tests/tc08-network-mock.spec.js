@@ -39,6 +39,11 @@ const MOCK_FINALE_HTML = `<!DOCTYPE html>
 </html>`;
 
 test.describe('Network Interception & API Mocking @mock @regression @ui', () => {
+  /**
+   * TC-08a: Intercepts GET /finale-royale/ with route.fulfill() to inject deterministic mocked HTML
+   * (2 contestants, "Mocked Star Alpha", 999 votes, fixed countdown) and verifies FinalePage
+   * renders and parses the mocked leaderboard accurately.
+   */
   test('TC-08a mocks Finale Royale HTML response with deterministic leaderboard data', async ({
     page,
     finalePage
@@ -75,6 +80,11 @@ test.describe('Network Interception & API Mocking @mock @regression @ui', () => 
     });
   });
 
+  /**
+   * TC-08b: Intercepts POST /api/vote/ with a stateful callCount handler returning HTTP 200 JSON
+   * on the first call and HTTP 500 JSON on the second, triggering both via in-page fetch()
+   * paired with waitForResponse().
+   */
   test('TC-08b mocks POST /api/vote/ for both 200 success and 500 error handling', async ({
     page,
     homePage

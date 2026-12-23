@@ -12,6 +12,12 @@ test.describe('Home Page Smoke & Visual Suite @smoke @ui @visual', () => {
     }
   });
 
+  /**
+   * TC-01: Verifies the home page loads cleanly (title, ROOKIE ARENA heading, closure card,
+   * January 1, 2027 reopen notice, Finale CTA link, and hidden error alert), tests CTA hover
+   * and zero horizontal overflow, attaches an element screenshot, and runs visual regression
+   * (toHaveScreenshot) against the Chromium baseline.
+   */
   test('TC-01 homepage smoke, closure notice and visual baseline @smoke @ui @visual', async ({
     page,
     homePage

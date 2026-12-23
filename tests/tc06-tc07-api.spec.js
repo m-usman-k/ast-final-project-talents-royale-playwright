@@ -2,6 +2,11 @@ const http = require('http');
 const { test, expect } = require('@playwright/test');
 
 test.describe('TC-06 Live Talents Royale API Access Control (Non-Destructive) @api @access-control', () => {
+  /**
+   * TC-06a: Sends unauthenticated APIRequestContext calls to live /api/vote/ (maxRedirects: 0)
+   * to confirm GET returns 302 to /login/?next=/api/vote/ and POST/PUT/PATCH/DELETE return 403
+   * CSRF rejection, and verifies GET /finale-royale/ returns 200 HTML.
+   */
   test('TC-06a guest vote API rejects unauthenticated GET, POST, PUT, PATCH and DELETE requests', async ({
     request
   }) => {
@@ -122,6 +127,10 @@ test.describe('TC-07 Full CRUD API Contract Verification (GET, POST, PUT, PATCH,
     }
   });
 
+  /**
+   * TC-07a: Exercises the full GET -> POST -> PUT -> PATCH -> DELETE -> 404 CRUD lifecycle
+   * safely against the temporary in-process local Node HTTP server started in beforeAll and closed in afterAll.
+   */
   test('TC-07a exercises GET, POST, PUT, PATCH and DELETE against contestant API', async ({
     request
   }) => {

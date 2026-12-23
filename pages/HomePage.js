@@ -1,5 +1,10 @@
 const { BasePage } = require('./BasePage');
 
+/**
+ * HomePage: Models the Talents Royale landing page (/).
+ * Holds role, CSS, and XPath locators for the ROOKIE ARENA heading, closure card,
+ * January 1, 2027 reopen notice, and GO TO FINALE ROYALE CTA link.
+ */
 class HomePage extends BasePage {
   constructor(page) {
     super(page);
@@ -21,14 +26,17 @@ class HomePage extends BasePage {
     this.errorAlert = page.locator('.alert.alert-error');
   }
 
+  /** Opens the root home page (/). */
   async open() {
     await this.gotoPath('/');
   }
 
+  /** Hovers over the Finale Royale CTA button (force: true bypasses decorative overlays). */
   async hoverFinaleCta() {
     await this.finaleCta.hover({ force: true });
   }
 
+  /** Clicks the Finale Royale CTA link and waits for navigation to /finale-royale/. */
   async goToFinale() {
     await this.finaleCta.click({ force: true, timeout: 60_000 });
     await this.page.waitForURL(/\/finale-royale\/?(?:\?.*)?$/, { timeout: 60_000 });

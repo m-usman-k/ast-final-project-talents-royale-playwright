@@ -1,5 +1,9 @@
 const { BasePage } = require('./BasePage');
 
+/**
+ * FinalePage: Models /finale-royale/, including the live countdown timer (#finale-countdown),
+ * Total Members info card, contestant leaderboard rows, and guest 'Login to Vote' buttons.
+ */
 class FinalePage extends BasePage {
   constructor(page) {
     super(page);
@@ -24,10 +28,12 @@ class FinalePage extends BasePage {
     });
   }
 
+  /** Navigates directly to /finale-royale/. */
   async open() {
     await this.gotoPath('/finale-royale/');
   }
 
+  /** Waits for the Finale heading to be visible and #finale-countdown to replace 'Loading...'. */
   async waitForReady() {
     await this.heading.waitFor({ state: 'visible' });
     await this.page.waitForFunction(() => {
@@ -36,10 +42,12 @@ class FinalePage extends BasePage {
     });
   }
 
+  /** Reads and parses the Total Members count from the top info bar as a Number. */
   async getTotalMembers() {
     return Number((await this.totalMembers.innerText()).trim());
   }
 
+  /** Clicks the first guest 'Login to Vote' button and waits for redirect to /login/. */
   async clickGuestVote() {
     await this.voteButtons.first().click({ force: true });
     await this.page.waitForURL(/\/login\/?$/);

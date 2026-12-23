@@ -26,6 +26,12 @@ function escapeRegExp(value) {
 }
 
 test.describe('Authentication, Session Management & Negative Login @auth', () => {
+  /**
+   * TC-03: Toggles Remember Me, logs in with .env credentials, verifies /profile?tab=settings
+   * and the welcome banner, exports storageState (including the sessionid cookie) to
+   * playwright/.auth/account.json, reuses that saved session in a fresh BrowserContext,
+   * logs out, and confirms /profile redirects back to /login/?next=/profile.
+   */
   test('TC-03 valid login, saved session reuse and logout @auth @e2e', async ({
     page,
     browser,
@@ -91,6 +97,11 @@ test.describe('Authentication, Session Management & Negative Login @auth', () =>
     }
   });
 
+  /**
+   * TC-04a & TC-04b (DDT): Loops through test-data/invalid-login.json (unknown username and
+   * wrong password), submits invalid credentials, verifies login stays on /login/ with expected
+   * error alerts and preserved username input, attaches screenshots, and confirms /profile stays protected.
+   */
   for (const row of invalidLoginData) {
     test(`${row.id} invalid login is rejected: ${row.scenario} @auth @negative @ddt`, async ({
       page,

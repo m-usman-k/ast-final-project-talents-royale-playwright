@@ -1,3 +1,10 @@
+/**
+ * Playwright Test Configuration (playwright.config.js)
+ * - Loads local .env credentials via Node's native process.loadEnvFile()
+ * - Configures baseURL, timeouts (test 150s, navigation 60s, action 30s, expect 15s),
+ *   reporters (HTML, list, JSON), and failure evidence (screenshot, video, trace)
+ * - Defines 4 browser projects: chromium (full suite + video), firefox, webkit, mobile-chromium
+ */
 const fs = require('fs');
 const path = require('path');
 const { defineConfig, devices } = require('@playwright/test');

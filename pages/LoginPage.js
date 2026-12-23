@@ -1,5 +1,9 @@
 const { BasePage } = require('./BasePage');
 
+/**
+ * LoginPage: Models /login/ with locators for username, password, Remember Me checkbox,
+ * submit button (role + XPath), and error alert containers.
+ */
 class LoginPage extends BasePage {
   constructor(page) {
     super(page);
@@ -13,10 +17,12 @@ class LoginPage extends BasePage {
     this.formErrors = page.locator('.form-errors');
   }
 
+  /** Navigates to /login/. */
   async open() {
     await this.gotoPath('/login/');
   }
 
+  /** Idempotently checks or unchecks the 'Remember me' checkbox. */
   async toggleRememberMe(checked = true) {
     if (checked) {
       await this.rememberCheckbox.check();
@@ -25,6 +31,10 @@ class LoginPage extends BasePage {
     }
   }
 
+  /**
+   * Fills credentials and submits the login form.
+   * Registers waitForResponse BEFORE click() to avoid missing a fast POST /login/ response.
+   */
   async login(username, password) {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);

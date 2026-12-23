@@ -6,6 +6,11 @@
 const { test, expect } = require('../fixtures/appFixtures');
 
 test.describe('AI-Generated & Healed Guest Journey @ai @regression', () => {
+  /**
+   * TC-11: Runs the AI Planner/Generator guest discovery journey (scenarios AI-01 to AI-03),
+   * uses the Healer-patched 'Login to Vote' role locator to verify redirect to /login/,
+   * attaches a screenshot, and verifies NavigationComponent's XPath Signup link.
+   */
   test('TC-11 AI-generated guest discovery and healed vote guard verification', async ({
     page,
     homePage,

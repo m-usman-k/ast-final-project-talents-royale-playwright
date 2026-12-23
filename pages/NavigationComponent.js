@@ -1,3 +1,7 @@
+/**
+ * NavigationComponent: Standalone POM component for shared header/navigation links
+ * (Home, Login, Signup) using CSS and XPath locators.
+ */
 class NavigationComponent {
   constructor(page) {
     this.page = page;
@@ -7,6 +11,7 @@ class NavigationComponent {
     this.signupNavLink = page.locator('xpath=//a[contains(@href, "/signup")]');
   }
 
+  /** Navigates directly to the given relative path and waits for DOMContentLoaded. */
   async navigateTo(path) {
     await this.page.goto(path, { waitUntil: 'domcontentloaded' });
     await this.page.waitForLoadState('domcontentloaded');
