@@ -27,16 +27,16 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
 
-      - name: Run Playwright public & mocked test suite
-        if: ${{ secrets.TR_USERNAME == '' }}
-        run: npx playwright test --grep-invert @auth
-
-      - name: Run full Playwright suite (including @auth)
-        if: ${{ secrets.TR_USERNAME != '' }}
+      - name: Run Playwright test suite
         env:
           TR_USERNAME: ${{ secrets.TR_USERNAME }}
           TR_PASSWORD: ${{ secrets.TR_PASSWORD }}
-        run: npm test
+        run: |
+          if [ -n "$TR_USERNAME" ] && [ -n "$TR_PASSWORD" ]; then
+            npm test
+          else
+            npx playwright test --grep-invert @auth
+          fi
 
       - name: Upload Playwright HTML report and artifacts
         uses: actions/upload-artifact@v4
