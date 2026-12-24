@@ -46,6 +46,9 @@ module.exports = defineConfig({
         ...devices['Desktop Chrome'],
         browserName: 'chromium',
         viewport: desktopViewport,
+        launchOptions: {
+          args: ['--hide-scrollbars']
+        },
         video: {
           mode: 'on',
           size: { width: 1280, height: 720 }
@@ -54,7 +57,7 @@ module.exports = defineConfig({
     },
     {
       name: 'firefox',
-      grepInvert: /@auth|@visual/,
+      grepInvert: /@auth|@visual|@demo-fail/,
       use: {
         ...devices['Desktop Firefox'],
         browserName: 'firefox',
@@ -63,7 +66,7 @@ module.exports = defineConfig({
     },
     {
       name: 'webkit',
-      grepInvert: /@auth|@visual/,
+      grepInvert: /@auth|@visual|@demo-fail/,
       use: {
         ...devices['Desktop Safari'],
         browserName: 'webkit',
@@ -72,7 +75,7 @@ module.exports = defineConfig({
     },
     {
       name: 'mobile-chromium',
-      grepInvert: /@auth|@visual/,
+      grepInvert: /@auth|@visual|@demo-fail/,
       use: {
         ...devices['Pixel 7'],
         browserName: 'chromium',

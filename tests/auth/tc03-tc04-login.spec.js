@@ -1,9 +1,9 @@
 const fs = require('fs');
 const path = require('path');
-const { test, expect } = require('../fixtures/appFixtures');
-const { LoginPage } = require('../pages/LoginPage');
-const { ProfilePage } = require('../pages/ProfilePage');
-const invalidLoginData = require('../test-data/invalid-login.json');
+const { test, expect } = require('../../fixtures/appFixtures');
+const { LoginPage } = require('../../pages/LoginPage');
+const { ProfilePage } = require('../../pages/ProfilePage');
+const invalidLoginData = require('../../test-data/invalid-login.json');
 
 const BASE_URL = (process.env.BASE_URL || 'https://talentsroyale.com').replace(/\/$/, '');
 const AUTH_STATE_PATH = path.resolve('playwright', '.auth', 'account.json');

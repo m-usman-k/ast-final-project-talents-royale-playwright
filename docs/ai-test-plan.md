@@ -1,7 +1,7 @@
 # AI Planner Agent Test Plan: Talents Royale
 
 **Generated via:** Playwright Test Planner Agent (`.github/agents/playwright-test-planner.agent.md`)  
-**Seed File:** `tests/seed.spec.js`  
+**Seed File:** `tests/ai/seed.spec.js`  
 **Target Application:** `https://talentsroyale.com`
 
 ## Application Map Discovered by Planner

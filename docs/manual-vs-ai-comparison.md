@@ -1,6 +1,6 @@
 # Comparison: Manually Written vs. AI-Generated Test Scripts
 
-| Dimension | Manually Written POM Tests (`tc01-home.spec.js`, `tc03-tc04-login.spec.js`, `tc06-tc07-api.spec.js`) | AI-Generated Tests (`tc11-ai-generated.spec.js`, `tc10-codegen.spec.js`) |
+| Dimension | Manually Written POM Tests (`ui/tc01-home.spec.js`, `auth/tc03-tc04-login.spec.js`, `api/tc06-tc07-api.spec.js`) | AI-Generated Tests (`ai/tc11-ai-generated.spec.js`, `ai/tc10-codegen.spec.js`) |
 | :--- | :--- | :--- |
 | **Architecture** | Strict Page Object Model (`pages/*`) + custom fixtures (`fixtures/appFixtures.js`) + externalized JSON data (`test-data/*`). | Flat or semi-structured inline test steps generated from `docs/ai-test-plan.md` via Playwright MCP / Planner / Generator. |
 | **Locator Strategy** | Deliberate mix of semantic roles, stable IDs, CSS selectors, and explicit XPath locators centralized in POM classes. | Accessibility-first role locators (`getByRole`, `getByPlaceholder`); brittle selectors repaired automatically by Healer Agent. |

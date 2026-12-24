@@ -1,4 +1,4 @@
-const { test, expect } = require('../fixtures/appFixtures');
+const { test, expect } = require('../../fixtures/appFixtures');
 
 test.describe('Home Page Smoke & Visual Suite @smoke @ui @visual', () => {
   test.beforeEach(async ({ homePage }) => {

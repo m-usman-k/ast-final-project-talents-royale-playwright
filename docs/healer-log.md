@@ -1,7 +1,7 @@
 # AI Healer Agent Execution & Healing Log
 
 **Agent Definition:** `.github/agents/playwright-test-healer.agent.md`  
-**Target Spec:** `tests/tc11-ai-generated.spec.js` (`TC-11`)
+**Target Spec:** `tests/ai/tc11-ai-generated.spec.js` (`TC-11`)
 
 ## Detected Failure (Before Healing)
 During initial replay of the generated script against `https://talentsroyale.com/finale-royale/`, the speculative class selector failed:
@@ -20,5 +20,5 @@ The live Finale Royale leaderboard renders guest vote buttons with accessible te
 ```
 
 ## Post-Heal Verification
-- Re-ran `npx playwright test tests/tc11-ai-generated.spec.js --project=chromium`
+- Re-ran `npx playwright test tests/ai/tc11-ai-generated.spec.js --project=chromium`
 - Result: **Passed** across all 4 browser projects (`chromium`, `firefox`, `webkit`, `mobile-chromium`).

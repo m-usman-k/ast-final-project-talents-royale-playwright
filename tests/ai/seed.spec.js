@@ -1,4 +1,4 @@
-const { test, expect } = require('../fixtures/appFixtures');
+const { test, expect } = require('../../fixtures/appFixtures');
 
 test.describe('Environment Seed @smoke', () => {
   /**

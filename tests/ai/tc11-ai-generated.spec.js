@@ -3,7 +3,7 @@
  * Plan source: docs/ai-test-plan.md
  * Healing log: docs/healer-log.md
  */
-const { test, expect } = require('../fixtures/appFixtures');
+const { test, expect } = require('../../fixtures/appFixtures');
 
 test.describe('AI-Generated & Healed Guest Journey @ai @regression', () => {
   /**

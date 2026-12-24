@@ -1,5 +1,5 @@
-const { test, expect } = require('../fixtures/appFixtures');
-const { LoginPage } = require('../pages/LoginPage');
+const { test, expect } = require('../../fixtures/appFixtures');
+const { LoginPage } = require('../../pages/LoginPage');
 
 test.describe('Finale Royale Leaderboard & Guest Guard @regression @ui', () => {
   /**

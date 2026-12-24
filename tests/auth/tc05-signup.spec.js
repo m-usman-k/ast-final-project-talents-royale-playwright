@@ -1,6 +1,6 @@
-const { test, expect } = require('../fixtures/appFixtures');
-const { FIELD_IDS } = require('../pages/SignupPage');
-const signupValidationData = require('../test-data/signup-validation.json');
+const { test, expect } = require('../../fixtures/appFixtures');
+const { FIELD_IDS } = require('../../pages/SignupPage');
+const signupValidationData = require('../../test-data/signup-validation.json');
 
 test.describe('Signup Client-Side Validation & POST Interception @validation @negative @ddt', () => {
   /**

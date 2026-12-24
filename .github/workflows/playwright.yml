@@ -33,9 +33,9 @@ jobs:
           TR_PASSWORD: ${{ secrets.TR_PASSWORD }}
         run: |
           if [ -n "$TR_USERNAME" ] && [ -n "$TR_PASSWORD" ]; then
-            npm test
+            npx playwright test --grep-invert @demo-fail
           else
-            npx playwright test --grep-invert @auth
+            npx playwright test --grep-invert "@auth|@demo-fail"
           fi
 
       - name: Upload Playwright HTML report and artifacts

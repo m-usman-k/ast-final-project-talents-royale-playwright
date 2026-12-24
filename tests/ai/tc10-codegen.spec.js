@@ -3,7 +3,7 @@
  *   npx playwright codegen https://talentsroyale.com
  * Demonstrates recorded user interactions across Home -> Finale -> Login -> Signup.
  */
-const { test, expect } = require('../fixtures/appFixtures');
+const { test, expect } = require('../../fixtures/appFixtures');
 
 test.describe('Playwright Codegen Recorded Flow @codegen @smoke', () => {
   /**

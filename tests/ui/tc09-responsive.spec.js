@@ -1,5 +1,5 @@
-const { test, expect } = require('../fixtures/appFixtures');
-const viewports = require('../test-data/responsive-viewports.json');
+const { test, expect } = require('../../fixtures/appFixtures');
+const viewports = require('../../test-data/responsive-viewports.json');
 
 test.describe('Responsive Design Verification @responsive @ddt @ui', () => {
   /**

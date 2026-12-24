@@ -1,4 +1,4 @@
-const { test, expect } = require('../fixtures/appFixtures');
+const { test, expect } = require('../../fixtures/appFixtures');
 
 const MOCK_FINALE_HTML = `<!DOCTYPE html>
 <html lang="en">
